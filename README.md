@@ -35,7 +35,7 @@ Calendar PDF ──▶ Vercel app ──(Claude reads the PDF; you review)──
 | Weekly online | Workshop Wednesday, Dale Direct, Marketing Monday, AI Friday | T-7 → T+1 |
 | A-Team | (add by hand with + New event) | T-7 → Event Day |
 
-Tasks and timings are in `n8n/src/common.js`. The event-type → template mapping is `CATEGORY` in `web/public/index.html`.
+Tasks and timings are in `n8n/src/common.js`. The event-type → template mapping is `CATEGORY` in `public/index.html`.
 
 ## Setup
 
@@ -47,8 +47,8 @@ Tasks and timings are in `n8n/src/common.js`. The event-type → template mappin
 5. Check Workflow settings → Timezone, then **activate**.
 
 ### 2. Vercel
-1. Import this repo in Vercel with **Root Directory = `web`** and Framework = Other. There is no build step.
-2. Add these environment variables (see `web/.env.example`):
+1. Import this repo in Vercel and keep the defaults: Root Directory **blank** (`./`) and Framework **Other**. There is no build step.
+2. Add these environment variables (see `.env.example`):
    - `APP_PASSWORD`: your sign-in password
    - `N8N_API_URL`: the production URL of the **Web app API** webhook
    - `N8N_API_KEY`: the same value as the n8n Header Auth credential
@@ -63,7 +63,7 @@ Edit `n8n/src/*.js`, run `python3 n8n/src/build.py`, then paste the changed Code
 
 ## Local testing
 ```
-cd web && npm install && npm i --no-save luxon && cd ..
+npm install && npm i --no-save luxon
 FAKE_CLAUDE=1 node dev-harness.mjs
 ```
 Then open http://localhost:5678 (password `test-pass`). This runs the real n8n code and the Vercel functions. `FAKE_CLAUDE=1` makes PDF reading return the 2027 JSON instead of calling Claude.
