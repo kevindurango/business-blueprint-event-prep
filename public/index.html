@@ -275,7 +275,9 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
     const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#password').value }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { $('#login-err').textContent = d.error || 'Sign-in failed'; return; }
-    $('#password').value = ''; showApp(); api('state');
+    $('#password').value = '';
+    const st = await api('state');
+    if (st && st.events) showApp(); else $('#login-err').textContent = (st && st.error) || 'Could not load your tasks';
   });
   $('#logout-btn').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); S = null; showLogin(); };
   $('#refresh-btn').onclick = () => api('state');
@@ -400,7 +402,7 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
 
   // ---------- render + routing ----------
   function render() {
-    if (!S) return;
+    if (!S) { $('#view').innerHTML = '<h1>Not connected</h1><p class="sub">The app could not load your tasks. Refresh the page; if it keeps happening, check the Vercel environment variables.</p>'; return; }
     const [tab, id] = (location.hash.slice(1) || 'today').split('/');
     document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (tab === 'event' ? 'events' : tab)));
     const y = window.scrollY, sameView = render.last === location.hash;
@@ -671,7 +673,10 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
   });
 
   // ---------- boot ----------
-  api('state').then(d => { if (d) showApp(); });
+  api('state').then(d => {
+    if (d && d.events) return showApp();
+    if (d) { showLogin(); $('#login-err').textContent = d.error || 'Could not load your tasks'; }
+  });
 })();
 </script>
 </body>
