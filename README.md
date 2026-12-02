@@ -24,7 +24,7 @@ Calendar PDF ──▶ Vercel app ──(Claude reads the PDF; you review)──
   - events missing from the new PDF are listed so you can archive them.
 - Public holidays on the PDF (Easter, Christmas…) are saved. Prep deadlines that land on a holiday or weekend move to the working day before.
 
-`data/2027-members-calendar.json` is the 2027 calendar (v1, updated 5 Nov 2026), extracted from the PDF's cell colours. Use **Load JSON file** to import it instantly with no Claude cost. It has 75 events and 7 holidays.
+`public/calendars/2027-members-calendar.json` is the 2027 calendar (v1, updated 5 Nov 2026), extracted from the PDF's cell colours. On the Import tab, click **Load 2027 calendar** to import it instantly. No Claude cost and no API key needed. It has 75 events and 7 holidays.
 
 ## Templates
 | Template | Event types | Window |

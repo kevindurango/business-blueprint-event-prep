@@ -534,9 +534,12 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
             <button class="btn primary" id="pick-pdf">Choose PDF</button>
             <button class="btn" id="pick-json">Load JSON file</button>
           </div>
-          <span class="sub" style="font-size:13px">Reading a PDF uses Claude (a few cents per calendar). JSON files load instantly.</span>
+          <span class="sub" style="font-size:13px">Reading a PDF uses Claude and needs ANTHROPIC_API_KEY. JSON files load instantly.</span>
           <input type="file" id="file-pdf" accept="application/pdf" hidden><input type="file" id="file-json" accept="application/json,.json" hidden>
         </div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div><b>BB Members Calendar 2027</b><p class="sub" style="margin:2px 0 0">v1, updated 5 Nov 2026 · 75 events, 7 holidays · already extracted</p></div>
+          <button class="btn primary" id="load-2027">Load 2027 calendar</button></div>
         <div class="card"><p><b>Last import:</b> ${li ? `${esc(li.source || 'calendar')} on ${fmt(li.at)} · ${li.created} added, ${li.moved} moved, ${li.archived} archived` : 'none yet'}</p>
           <p class="sub">${S.holidays && S.holidays.length ? `${S.holidays.length} holidays known. Deadlines that land on one move to the working day before.` : 'No holidays loaded yet.'}</p></div>`;
     }
@@ -584,6 +587,12 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
     if (drop) {
       $('#pick-pdf').onclick = () => $('#file-pdf').click();
       $('#pick-json').onclick = () => $('#file-json').click();
+      $('#load-2027').onclick = async () => {
+        try {
+          const d = await (await fetch('/calendars/2027-members-calendar.json', { cache: 'no-store' })).json();
+          buildImport(d, d.source); render();
+        } catch { toast('Could not load the 2027 calendar'); }
+      };
       $('#file-pdf').onchange = e => e.target.files[0] && readPdf(e.target.files[0]);
       $('#file-json').onchange = e => e.target.files[0] && readJson(e.target.files[0]);
       drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };

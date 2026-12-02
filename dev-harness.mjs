@@ -1,6 +1,6 @@
 // Local stand-in for Vercel (static files + api/*.js) and n8n (runs the real Code-node JS).
 // Run: npm i luxon && node dev-harness.mjs  -> http://localhost:5678 (password: test-pass)
-// FAKE_CLAUDE=1 makes /api/extract-pdf return data/2027-members-calendar.json instead of calling Claude.
+// FAKE_CLAUDE=1 makes /api/extract-pdf return public/calendars/2027-members-calendar.json instead of calling Claude.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
