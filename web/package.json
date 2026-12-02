@@ -1,0 +1,6 @@
+{
+  "name": "business-blueprint-event-prep",
+  "private": true,
+  "description": "Personal event-prep tracker. Static frontend + Vercel functions that proxy to the n8n backend.",
+  "engines": { "node": ">=18" }
+}

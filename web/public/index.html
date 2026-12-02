@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Event Prep</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231668b8'/><path d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #eef1f5; --ink: #142033; --ink-2: #4a576b; --muted: #7b8798;
+  --line: #e1e5eb; --accent: #1668b8; --accent-ink: #ffffff; --accent-soft: #e3effb;
+  --red: #c4321f; --red-soft: #fdeceb; --amber: #b25e00; --amber-soft: #fff3e0; --green: #1b7f45; --green-soft: #e5f5eb;
+  --violet: #6d3fc9; --violet-soft: #f0eafc; --shadow: 0 1px 2px rgba(20,32,51,.06), 0 2px 8px rgba(20,32,51,.04);
+  --t-standard: #1668b8; --t-international: #d4407c; --t-monthly: #8a1f52; --t-weekly: #2a3fd6; --t-ateam: #0f8a7a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141b; --surface: #171e27; --surface-2: #1f2833; --ink: #e8edf3; --ink-2: #b4bfcc; --muted: #8592a3;
+    --line: #2a3441; --accent: #5aa2ea; --accent-ink: #0b1420; --accent-soft: #1a2c40;
+    --red: #ff7a68; --red-soft: #3a1d1a; --amber: #f2a649; --amber-soft: #3a2a14; --green: #5fd18f; --green-soft: #15301f;
+    --violet: #b495f5; --violet-soft: #2a2240; --shadow: none;
+    --t-standard: #5aa2ea; --t-international: #f07aa8; --t-monthly: #e07aa8; --t-weekly: #8d9bff; --t-ateam: #4fd1bf;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* layout */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; margin-right: auto; }
+.brand i { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; }
+.brand i svg { width: 16px; height: 16px; }
+nav.tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 10px; }
+nav.tabs a { padding: 6px 12px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav.tabs a.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 7px 12px; font-size: 14px; font-weight: 500; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn.danger { color: var(--red); }
+.icon-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 6px; border-radius: 6px; }
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+
+h1 { font-size: 24px; letter-spacing: -.02em; margin: 24px 0 4px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+h2 .count { background: var(--surface-2); color: var(--ink-2); border-radius: 99px; padding: 0 8px; font-size: 12px; letter-spacing: 0; }
+.sub { color: var(--muted); margin: 0; }
+.sub a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
+.stat b { display: block; font-size: 26px; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+.stat.red b { color: var(--red); } .stat.amber b { color: var(--amber); } .stat.violet b { color: var(--violet); }
+
+/* task rows */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.row { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 10px 12px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row.done .title { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.check { width: 20px; height: 20px; margin: 1px 0 0 2px; border-radius: 6px; border: 1.5px solid var(--muted); background: transparent; display: grid; place-items: center; padding: 0; }
+.check:hover { border-color: var(--accent); }
+.check.on { background: var(--green); border-color: var(--green); }
+.check svg { width: 12px; height: 12px; }
+.title { font-weight: 500; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 3px; font-size: 13px; color: var(--muted); align-items: center; }
+.meta a { color: var(--ink-2); text-decoration: none; }
+.meta a:hover { color: var(--accent); }
+.note { color: var(--ink-2); font-style: italic; }
+.due.late { color: var(--red); font-weight: 600; } .due.today { color: var(--amber); font-weight: 600; }
+.right { display: flex; align-items: center; gap: 4px; }
+select.status { appearance: none; -webkit-appearance: none; border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 600; background: var(--surface); cursor: pointer; }
+select.status.todo { color: var(--ink-2); }
+select.status.progress { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+select.status.verify { color: var(--violet); background: var(--violet-soft); border-color: transparent; }
+select.status.done { color: var(--green); background: var(--green-soft); border-color: transparent; }
+select.status.blocked { color: var(--red); background: var(--red-soft); border-color: transparent; }
+.empty { padding: 22px; text-align: center; color: var(--muted); }
+
+/* badges */
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--muted)); }
+.t-standard { --c: var(--t-standard); } .t-international { --c: var(--t-international); } .t-monthly { --c: var(--t-monthly); }
+.t-weekly { --c: var(--t-weekly); } .t-ateam { --c: var(--t-ateam); }
+.pill { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; }
+.pill.red { color: var(--red); background: var(--red-soft); } .pill.amber { color: var(--amber); background: var(--amber-soft); }
+.pill.green { color: var(--green); background: var(--green-soft); } .pill.grey { color: var(--ink-2); background: var(--surface-2); }
+
+/* events */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+.toolbar input[type=search], .toolbar select { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 7px 10px; font-size: 14px; }
+.toolbar input[type=search] { flex: 1 1 200px; min-width: 0; }
+.toolbar label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.ev-card { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+.ev-card:first-child { border-top: 0; }
+.ev-card:hover { background: var(--surface-2); }
+.ev-card.archived { opacity: .55; }
+.datebox { text-align: center; border-radius: 10px; background: var(--surface-2); padding: 6px 0; border-left: 3px solid var(--c); }
+.datebox b { display: block; font-size: 20px; line-height: 1; }
+.datebox span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.ev-name { font-weight: 600; }
+.progress { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.bar { flex: 1; max-width: 220px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.ev-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; color: var(--muted); }
+
+/* event detail */
+.back { display: inline-flex; gap: 6px; align-items: center; margin-top: 18px; color: var(--ink-2); text-decoration: none; font-size: 14px; }
+.ev-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+.ev-head .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.phase-head { display: flex; justify-content: space-between; align-items: baseline; }
+.phase-head small { color: var(--muted); font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+/* dialog */
+dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--ink); width: min(440px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(10,16,24,.45); }
+dialog form { padding: 20px; display: grid; gap: 14px; }
+dialog h3 { margin: 0; font-size: 18px; }
+dialog label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+dialog input, dialog select { border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 9px 10px; font-size: 15px; font-weight: 400; color: var(--ink); width: 100%; }
+dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+dialog .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -6px 0 0; }
+
+/* login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login form { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; width: min(360px, 100%); display: grid; gap: 14px; box-shadow: var(--shadow); }
+.login input { border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 10px 12px; font-size: 15px; }
+.err { color: var(--red); font-size: 14px; min-height: 1em; margin: 0; }
+
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.loading { opacity: .6; pointer-events: none; transition: opacity .15s; }
+
+@media (max-width: 720px) {
+  header.top .wrap { flex-wrap: wrap; }
+  nav.tabs { order: 3; width: 100%; }
+  nav.tabs a { flex: 1; text-align: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .ev-card { grid-template-columns: 48px 1fr; }
+  .ev-right { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
+  .row { grid-template-columns: 28px 1fr; }
+  .row .right { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form id="login-form">
+    <div class="brand"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Event Prep</div>
+    <input type="password" id="password" placeholder="Password" autocomplete="current-password" required autofocus>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="err" id="login-err"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3L12.5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Event Prep</div>
+      <nav class="tabs">
+        <a href="#today" data-tab="today">Today</a>
+        <a href="#events" data-tab="events">Events</a>
+      </nav>
+      <button class="btn primary" id="new-btn">+ New event</button>
+      <button class="icon-btn" id="refresh-btn" title="Refresh" aria-label="Refresh">⟳</button>
+      <button class="btn ghost" id="logout-btn">Sign out</button>
+    </div>
+  </header>
+  <main class="wrap" id="view"></main>
+</div>
+
+<dialog id="new-dlg">
+  <form method="dialog" id="new-form">
+    <h3>New event</h3>
+    <label>Event name<input name="name" required placeholder="e.g. Deep Dive: AI Sales"></label>
+    <div class="two">
+      <label>Date<input name="date" type="date" required></label>
+      <label>Time<input name="time" type="time"></label>
+    </div>
+    <label>Template<select name="type"></select></label>
+    <p class="hint">Events on your Events calendar are added automatically. Use this for anything that isn't.</p>
+    <div class="foot"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Create</button></div>
+  </form>
+</dialog>
+
+<dialog id="edit-dlg">
+  <form method="dialog" id="edit-form">
+    <h3 id="edit-title"></h3>
+    <div id="edit-fields"></div>
+    <div class="foot"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button></div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const STATUS = { todo: 'Not Started', progress: 'In Progress', verify: 'For Verification', done: 'Completed', blocked: 'Blocked' };
+  let S = null; // { today, events, templates }
+  let filters = { q: '', type: '', archived: false };
+  try { Object.assign(filters, JSON.parse(localStorage.getItem('ep-filters') || '{}')); } catch {}
+
+  // ---------- dates ----------
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const days = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  const until = s => days(S.today, s);
+  const fmt = (s, o = { weekday: 'short', day: 'numeric', month: 'short' }) => parse(s).toLocaleDateString('en-AU', { ...o, timeZone: 'UTC' });
+  const rel = s => { const n = until(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n > 0 ? `in ${n} days` : `${-n} days ago`; };
+  const tLabel = ev => { const n = until(ev.date); return n > 0 ? `T-${n}` : n === 0 ? 'Event day' : `T+${-n}`; };
+  const tpl = k => S.templates.find(t => t.key === k) || { label: k };
+
+  // ---------- api ----------
+  async function api(action, params = {}) {
+    document.body.classList.add('loading');
+    try {
+      const r = await fetch('/api/n8n', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...params }) });
+      if (r.status === 401) { showLogin(); return null; }
+      const data = await r.json().catch(() => ({ ok: false, error: 'Bad response from server' }));
+      if (data.events) { S = data; render(); }
+      if (!data.ok) toast(data.error || 'Something went wrong');
+      return data;
+    } catch { toast('Network error'); return null; }
+    finally { document.body.classList.remove('loading'); }
+  }
+  function toast(msg) {
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.append(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  // ---------- auth ----------
+  function showLogin() { $('#app').hidden = true; $('#login').hidden = false; $('#password').focus(); }
+  function showApp() { $('#login').hidden = true; $('#app').hidden = false; }
+  $('#login-form').addEventListener('submit', async e => {
+    e.preventDefault(); $('#login-err').textContent = '';
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#password').value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#login-err').textContent = d.error || 'Sign-in failed'; return; }
+    $('#password').value = ''; showApp(); api('state');
+  });
+  $('#logout-btn').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); S = null; showLogin(); };
+  $('#refresh-btn').onclick = () => api('state');
+
+  // ---------- task row ----------
+  const checkSvg = '<svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function taskRow(ev, t, i, showEvent) {
+    const open = t.status !== 'done';
+    const n = open ? until(t.due) : null;
+    const dueCls = n < 0 ? 'late' : n === 0 ? 'today' : '';
+    const dueTxt = open ? (n < 0 ? `Overdue · ${fmt(t.due)}` : n === 0 ? 'Due today' : `Due ${fmt(t.due)}`) : 'Completed';
+    const opts = Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === t.status ? 'selected' : ''}>${v}</option>`).join('');
+    return `<div class="row ${open ? '' : 'done'}" data-ev="${ev.id}" data-i="${i}">
+      <button class="check ${open ? '' : 'on'}" data-act="toggle" aria-label="${open ? 'Mark done' : 'Mark not done'}">${open ? '' : checkSvg}</button>
+      <div>
+        <div class="title">${esc(t.task)}</div>
+        <div class="meta">
+          ${showEvent ? `<a href="#event/${ev.id}" class="badge t-${ev.type}">${esc(ev.name)}</a>` : ''}
+          <span class="due ${dueCls}">${dueTxt}</span>
+          ${t.owner ? `<span>@${esc(t.owner)}</span>` : ''}
+          ${t.note ? `<span class="note">“${esc(t.note)}”</span>` : ''}
+        </div>
+      </div>
+      <div class="right">
+        <select class="status ${t.status}" data-act="status" aria-label="Status">${opts}</select>
+        <button class="icon-btn" data-act="edit" title="Note, owner, due date" aria-label="Edit task">✎</button>
+      </div>
+    </div>`;
+  }
+  const allTasks = () => S.events.filter(e => !e.archived).flatMap(ev => ev.tasks.map((t, i) => ({ ev, t, i })));
+  const byDue = (a, b) => a.t.due.localeCompare(b.t.due) || a.ev.date.localeCompare(b.ev.date);
+  const listHtml = (items, showEvent, empty = 'Nothing here') =>
+    `<div class="list">${items.length ? items.map(x => taskRow(x.ev, x.t, x.i, showEvent)).join('') : `<div class="empty">${empty}</div>`}</div>`;
+
+  // ---------- views ----------
+  function viewToday() {
+    const open = allTasks().filter(x => x.t.status !== 'done');
+    const overdue = open.filter(x => until(x.t.due) < 0).sort(byDue);
+    const today = open.filter(x => until(x.t.due) === 0).sort(byDue);
+    const week = open.filter(x => { const n = until(x.t.due); return n > 0 && n <= 7; }).sort(byDue);
+    const waiting = open.filter(x => (x.t.status === 'blocked' || x.t.status === 'verify') && until(x.t.due) > 7).sort(byDue);
+    const blocked = open.filter(x => x.t.status === 'blocked').length;
+    const nextEv = S.events.filter(e => !e.archived && until(e.date) >= 0)[0];
+    return `
+      <h1>${new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
+      <p class="sub">${nextEv ? `Next event: <a href="#event/${nextEv.id}">${esc(nextEv.name)}</a> · ${fmt(nextEv.date)} (${rel(nextEv.date)})` : 'No upcoming events.'}</p>
+      <div class="stats">
+        <div class="stat red"><b>${overdue.length}</b><span>Overdue</span></div>
+        <div class="stat amber"><b>${today.length}</b><span>Due today</span></div>
+        <div class="stat"><b>${week.length}</b><span>Next 7 days</span></div>
+        <div class="stat violet"><b>${blocked}</b><span>Blocked</span></div>
+      </div>
+      ${overdue.length ? `<h2>Overdue <span class="count">${overdue.length}</span></h2>${listHtml(overdue, true)}` : ''}
+      <h2>Today <span class="count">${today.length}</span></h2>${listHtml(today, true, 'Nothing due today 🎉')}
+      <h2>Next 7 days <span class="count">${week.length}</span></h2>${listHtml(week, true, 'Nothing due this week')}
+      ${waiting.length ? `<h2>Blocked or awaiting verification <span class="count">${waiting.length}</span></h2>${listHtml(waiting, true)}` : ''}`;
+  }
+
+  function viewEvents() {
+    const q = filters.q.toLowerCase();
+    const evs = S.events.filter(e => (filters.archived || !e.archived) && (!filters.type || e.type === filters.type) && (!q || e.name.toLowerCase().includes(q)));
+    const months = {};
+    evs.forEach(e => { const k = e.date.slice(0, 7); (months[k] = months[k] || []).push(e); });
+    const typeOpts = S.templates.map(t => `<option value="${t.key}" ${filters.type === t.key ? 'selected' : ''}>${esc(t.label)}</option>`).join('');
+    const card = ev => {
+      const done = ev.tasks.filter(t => t.status === 'done').length;
+      const over = ev.tasks.filter(t => t.status !== 'done' && until(t.due) < 0).length;
+      const blk = ev.tasks.filter(t => t.status === 'blocked').length;
+      const pct = ev.tasks.length ? Math.round(100 * done / ev.tasks.length) : 0;
+      return `<a class="ev-card t-${ev.type} ${ev.archived ? 'archived' : ''}" href="#event/${ev.id}">
+        <div class="datebox"><b>${parse(ev.date).getUTCDate()}</b><span>${fmt(ev.date, { weekday: 'short' })}</span></div>
+        <div><div class="ev-name">${esc(ev.name)}</div>
+          <div class="meta"><span class="badge t-${ev.type}">${esc(tpl(ev.type).label)}</span>${ev.time ? `<span>${ev.time}</span>` : ''}${ev.source === 'calendar' ? '<span>📅 calendar</span>' : ''}${ev.missing ? '<span class="pill amber">not on calendar</span>' : ''}</div>
+          <div class="progress"><div class="bar"><i style="width:${pct}%"></i></div><span class="meta" style="margin:0">${done}/${ev.tasks.length}</span></div></div>
+        <div class="ev-right"><span>${tLabel(ev)} · ${rel(ev.date)}</span>
+          ${over ? `<span class="pill red">${over} overdue</span>` : ''}${blk ? `<span class="pill amber">${blk} blocked</span>` : ''}
+          ${!over && done === ev.tasks.length ? '<span class="pill green">Ready</span>' : ''}${ev.archived ? '<span class="pill grey">Archived</span>' : ''}</div>
+      </a>`;
+    };
+    return `
+      <h1>Events</h1><p class="sub">${S.events.filter(e => !e.archived).length} active · grouped by month</p>
+      <div class="toolbar">
+        <input type="search" id="f-q" placeholder="Search events" value="${esc(filters.q)}">
+        <select id="f-type"><option value="">All templates</option>${typeOpts}</select>
+        <label><input type="checkbox" id="f-arch" ${filters.archived ? 'checked' : ''}> Show archived</label>
+      </div>
+      ${Object.keys(months).length ? Object.entries(months).map(([k, list]) =>
+        `<h2>${fmt(k + '-01', { month: 'long', year: 'numeric' })} <span class="count">${list.length}</span></h2><div class="list">${list.map(card).join('')}</div>`).join('')
+        : '<div class="list" style="margin-top:18px"><div class="empty">No events match.</div></div>'}`;
+  }
+
+  function viewEvent(id) {
+    const ev = S.events.find(e => String(e.id) === String(id));
+    if (!ev) return `<a class="back" href="#events">← Events</a><h1>Event not found</h1><p class="sub">It may have been archived more than 60 days ago.</p>`;
+    const done = ev.tasks.filter(t => t.status === 'done').length;
+    const phases = [...new Set(ev.tasks.map(t => t.phase))];
+    return `
+      <a class="back" href="#events">← Events</a>
+      <div class="ev-head">
+        <div>
+          <h1>${esc(ev.name)}</h1>
+          <div class="meta" style="font-size:14px"><span class="badge t-${ev.type}">${esc(tpl(ev.type).label)}</span>
+            <span>${fmt(ev.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${ev.time ? ' · ' + ev.time : ''}</span>
+            <span>${tLabel(ev)} (${rel(ev.date)})</span><span>${done}/${ev.tasks.length} done</span>
+            ${ev.source === 'calendar' ? '<span>📅 from calendar</span>' : ''}${ev.archived ? '<span class="pill grey">Archived</span>' : ''}</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-evact="add">+ Task</button>
+          <button class="btn" data-evact="reschedule">Reschedule</button>
+          <button class="btn" data-evact="rename">Rename</button>
+          ${ev.archived ? '<button class="btn" data-evact="unarchive">Restore</button>' : '<button class="btn danger" data-evact="archive">Archive</button>'}
+        </div>
+      </div>
+      ${ev.missing ? '<p class="pill amber" style="display:inline-block;margin-top:12px">This event is no longer on your calendar. Archive it if it was cancelled.</p>' : ''}
+      ${ev.source === 'calendar' ? '<p class="sub" style="margin-top:8px;font-size:13px">Date changes made on the calendar sync here every hour. If you reschedule here, change the calendar too.</p>' : ''}
+      ${phases.map(ph => {
+        const items = ev.tasks.map((t, i) => ({ ev, t, i })).filter(x => x.t.phase === ph);
+        const d = items.filter(x => x.t.status === 'done').length;
+        const firstDue = items.map(x => x.t.due).sort()[0];
+        return `<h2 class="phase-head"><span>${esc(ph)} <span class="count">${d}/${items.length}</span></span><small>${firstDue ? fmt(firstDue) : ''}</small></h2>${listHtml(items, false)}`;
+      }).join('')}`;
+  }
+
+  // ---------- render + routing ----------
+  function render() {
+    if (!S) return;
+    const [tab, id] = (location.hash.slice(1) || 'today').split('/');
+    document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (tab === 'event' ? 'events' : tab)));
+    const y = window.scrollY, sameView = render.last === location.hash;
+    $('#view').innerHTML = tab === 'events' ? viewEvents() : tab === 'event' ? viewEvent(id) : viewToday();
+    if (sameView) window.scrollTo(0, y); else window.scrollTo(0, 0);
+    render.last = location.hash;
+    bindFilters();
+  }
+  window.addEventListener('hashchange', render);
+  function bindFilters() {
+    const save = () => { try { localStorage.setItem('ep-filters', JSON.stringify(filters)); } catch {} };
+    const q = $('#f-q');
+    if (q) q.oninput = () => { filters.q = q.value; save(); const pos = q.selectionStart; render(); const n = $('#f-q'); n.focus(); n.setSelectionRange(pos, pos); };
+    if ($('#f-type')) $('#f-type').onchange = e => { filters.type = e.target.value; save(); render(); };
+    if ($('#f-arch')) $('#f-arch').onchange = e => { filters.archived = e.target.checked; save(); render(); };
+  }
+
+  // ---------- task actions ----------
+  const findEv = id => S.events.find(e => String(e.id) === String(id));
+  $('#view').addEventListener('click', e => {
+    const btn = e.target.closest('[data-act], [data-evact]');
+    if (!btn) return;
+    if (btn.dataset.evact) return eventAction(btn.dataset.evact);
+    const row = btn.closest('.row'); const ev = findEv(row.dataset.ev); const i = Number(row.dataset.i); const t = ev.tasks[i];
+    if (btn.dataset.act === 'toggle') api('status', { id: ev.id, tasks: [i], status: t.status === 'done' ? 'todo' : 'done' });
+    if (btn.dataset.act === 'edit') editTask(ev, i);
+  });
+  $('#view').addEventListener('change', e => {
+    if (e.target.dataset.act !== 'status') return;
+    const row = e.target.closest('.row'); const ev = findEv(row.dataset.ev); const i = Number(row.dataset.i);
+    const status = e.target.value;
+    if (status === 'blocked' || status === 'verify') {
+      const note = prompt(status === 'blocked' ? 'What is it blocked by?' : 'Note for verification (optional)', ev.tasks[i].note || '');
+      if (note === null) { render(); return; }
+      api('status', { id: ev.id, tasks: [i], status, note });
+    } else api('status', { id: ev.id, tasks: [i], status });
+  });
+
+  function openEdit(title, fieldsHtml, onSave) {
+    $('#edit-title').textContent = title; $('#edit-fields').innerHTML = fieldsHtml;
+    const dlg = $('#edit-dlg');
+    dlg.onclose = () => { if (dlg.returnValue === 'ok') onSave(new FormData($('#edit-form'))); };
+    dlg.returnValue = ''; dlg.showModal();
+    const first = dlg.querySelector('#edit-fields input'); if (first) first.focus();
+  }
+  function editTask(ev, i) {
+    const t = ev.tasks[i];
+    openEdit(t.task, `
+      <label>Note<input name="note" value="${esc(t.note || '')}" placeholder="Optional"></label>
+      <div class="two"><label>Owner<input name="owner" value="${esc(t.owner || '')}" placeholder="Me"></label>
+      <label>Due date<input name="due" type="date" value="${t.due}"></label></div>
+      ${t.phase === 'Extra' ? '<label style="flex-direction:row;display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" name="remove" style="width:auto"> Delete this task</label>' : ''}`,
+      async f => {
+        if (f.get('remove')) { if (confirm('Delete this task?')) await api('remove-task', { id: ev.id, tasks: [i] }); return; }
+        if ((f.get('note') || '') !== (t.note || '')) await api('note', { id: ev.id, tasks: [i], note: f.get('note') });
+        if ((f.get('owner') || '') !== (t.owner || '')) await api('assign', { id: ev.id, tasks: [i], owner: f.get('owner') });
+        if (f.get('due') && f.get('due') !== t.due) await api('due', { id: ev.id, tasks: [i], due: f.get('due') });
+      });
+  }
+  function eventAction(act) {
+    const ev = findEv(location.hash.split('/')[1]); if (!ev) return;
+    if (act === 'archive') { if (confirm(`Archive "${ev.name}"? Reminders stop for it.`)) api('archive', { id: ev.id }); return; }
+    if (act === 'unarchive') return api('unarchive', { id: ev.id });
+    if (act === 'rename') return openEdit('Rename event', `<label>Name<input name="name" value="${esc(ev.name)}" required></label>`, f => api('rename', { id: ev.id, name: f.get('name') }));
+    if (act === 'reschedule') return openEdit('Reschedule', `<div class="two"><label>Date<input name="date" type="date" value="${ev.date}" required></label>
+        <label>Time<input name="time" type="time" value="${ev.time || ''}"></label></div><p class="hint">Open tasks move with the event. Completed tasks stay as they are.</p>`,
+      f => api('reschedule', { id: ev.id, date: f.get('date'), time: f.get('time') }));
+    if (act === 'add') return openEdit('Add task', `<label>Task<input name="text" required></label><label>Due date<input name="due" type="date" value="${ev.date}"></label>`,
+      f => api('add-task', { id: ev.id, text: f.get('text'), due: f.get('due') }));
+  }
+
+  // ---------- new event ----------
+  $('#new-btn').onclick = () => {
+    const sel = $('#new-form select[name=type]');
+    sel.innerHTML = '<option value="">Auto (from the name)</option>' + S.templates.map(t => `<option value="${t.key}">${esc(t.label)} · T-${t.days}</option>`).join('');
+    $('#new-form').reset(); $('#new-dlg').returnValue = ''; $('#new-dlg').showModal();
+  };
+  $('#new-dlg').addEventListener('close', async () => {
+    if ($('#new-dlg').returnValue !== 'ok') return;
+    const f = new FormData($('#new-form'));
+    const r = await api('create', { name: f.get('name'), date: f.get('date'), time: f.get('time'), type: f.get('type') });
+    if (r && r.ok && r.result) location.hash = `#event/${r.result}`;
+  });
+
+  // ---------- boot ----------
+  api('state').then(d => { if (d) showApp(); });
+})();
+</script>
+</body>
+</html>
