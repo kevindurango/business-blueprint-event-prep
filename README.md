@@ -16,7 +16,7 @@ Calendar PDF ──▶ Vercel app ──(Claude reads the PDF; you review)──
 
 ## Importing the calendar
 **Import tab → drop the PDF.** Claude reads the grid and its colour legend (1–3 minutes, a few cents per calendar). You then review every event before anything is added:
-- Tick or untick whole event types (e.g. skip Dale Direct). The app remembers your choice for the next import.
+- Tick or untick whole event types. **Workshop Wednesday and Dale Direct start unticked** (no Ontraport setup needed); the app also remembers anything else you untick.
 - Rename an event or change its template.
 - Re-importing a revised PDF (v2, v3…) is safe:
   - events already in the app are skipped;
@@ -25,6 +25,9 @@ Calendar PDF ──▶ Vercel app ──(Claude reads the PDF; you review)──
 - Public holidays on the PDF (Easter, Christmas…) are saved. Prep deadlines that land on a holiday or weekend move to the working day before.
 
 `public/calendars/2027-members-calendar.json` is the 2027 calendar (v1, updated 5 Nov 2026), extracted from the PDF's cell colours. On the Import tab, click **Load 2027 calendar** to import it instantly. No Claude cost and no API key needed. It has 75 events and 7 holidays.
+
+## Removing events in bulk
+On **Events**, search or pick a type filter, then click **Archive N shown**. Archived events stop their tasks and reminders, and can be restored from the **Archived** tab.
 
 ## Templates
 | Template | Event types | Window |
