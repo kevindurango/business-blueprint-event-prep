@@ -8,7 +8,7 @@ const evs = Object.values(store.events).sort((a, b) => a.date.localeCompare(b.da
 for (const ev of evs) {
   if (ev.archived) continue;
   const n = daysUntil(ev.date);
-  if (n < -CONFIG.AUTO_ARCHIVE_AFTER_DAYS) { ev.archived = true; continue; }
+  if (daysUntil(ev.endDate || ev.date) < -CONFIG.AUTO_ARCHIVE_AFTER_DAYS) { ev.archived = true; continue; }
   const open = ev.tasks.map((t, i) => ({ t, i })).filter(({ t }) => isOpen(t));
   if (!open.length) continue;
   open.forEach(({ t }) => { const d = daysUntil(t.due); if (d > 0 && d <= 3) { soonCount++; soonEvents.add(ev.id); } });

@@ -40,7 +40,7 @@ if (cmd === 'new') {
 
 if (cmd === 'list' || cmd === 'ls') {
   const evs = Object.values(store.events).filter(e => !e.archived).sort((a, b) => a.date.localeCompare(b.date));
-  if (!evs.length) return reply('No active events. Add one to the Events calendar or use /event new');
+  if (!evs.length) return reply(`No active events. Import your calendar PDF at ${CONFIG.APP_URL} or use /event new`);
   return reply('Active events:\n' + evs.map(e => {
     const done = e.tasks.filter(t => !isOpen(t)).length;
     const over = e.tasks.filter(t => isOpen(t) && t.due < today).length;
@@ -107,7 +107,7 @@ if (cmd === 'date') {
   ev.date = words[1]; if (isTime(words[2])) ev.time = words[2];
   recomputeDue(ev);
   return reply((ev.type === 'ateam' ? ATEAM_CHANGE_NOTE + '\n\n' : 'Rescheduled. Open tasks moved to match.\n\n') + render(ev) +
-    (ev.source === 'calendar' ? '\n\n(Also change it in the calendar, or the next sync will move it back.)' : ''));
+    '');
 }
 
 if (cmd === 'archive') {

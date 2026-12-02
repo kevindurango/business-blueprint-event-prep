@@ -1,10 +1,10 @@
 // Proxies app actions to the n8n "Web app API" webhook. The n8n key stays server-side.
-const { configured, isAuthed, readBody } = require('../lib/auth');
+import { configured, isAuthed, readBody } from '../lib/auth.js';
 
 const ACTIONS = new Set(['state', 'create', 'status', 'note', 'assign', 'due', 'add-task', 'remove-task',
-  'reschedule', 'rename', 'archive', 'unarchive']);
+  'reschedule', 'rename', 'archive', 'unarchive', 'import']);
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
   if (!configured()) return res.status(500).json({ ok: false, error: 'Server is missing environment variables (see .env.example)' });
@@ -31,4 +31,4 @@ module.exports = async (req, res) => {
   } finally {
     clearTimeout(timer);
   }
-};
+}

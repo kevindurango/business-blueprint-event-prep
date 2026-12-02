@@ -1,6 +1,6 @@
-const { clearCookie } = require('../lib/auth');
+import { clearCookie } from '../lib/auth.js';
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Set-Cookie', clearCookie());
   return res.status(200).json({ ok: true });
-};
+}

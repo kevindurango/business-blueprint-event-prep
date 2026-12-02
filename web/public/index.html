@@ -101,6 +101,33 @@ select.status.blocked { color: var(--red); background: var(--red-soft); border-c
 .toolbar input[type=search], .toolbar select { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 7px 10px; font-size: 14px; }
 .toolbar input[type=search] { flex: 1 1 200px; min-width: 0; }
 .toolbar label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+
+/* import */
+.drop { margin-top: 18px; border: 2px dashed var(--line); border-radius: 14px; background: var(--surface); padding: 32px 20px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop b { font-size: 17px; }
+.drop .row-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); margin-top: 14px; }
+.card p { margin: 4px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 10px 4px 8px; font-size: 13px; cursor: pointer; }
+.chip input { margin: 0; }
+.imp-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 150px 170px 120px; gap: 10px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
+.imp-row:first-child { border-top: 0; }
+.imp-row.off { opacity: .5; }
+.imp-row input[type=text], .imp-row select { width: 100%; border: 1px solid transparent; background: transparent; border-radius: 7px; padding: 5px 6px; font-size: 14px; }
+.imp-row input[type=text]:hover, .imp-row input[type=text]:focus, .imp-row select:hover { border-color: var(--line); background: var(--bg); }
+.imp-row .when { font-size: 13px; color: var(--ink-2); }
+.imp-row .note { font-size: 12px; display: block; padding: 0 6px; }
+.imp-head { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; background: var(--surface-2); }
+.sticky-foot { position: sticky; bottom: 0; margin-top: 18px; padding: 12px 0; background: linear-gradient(transparent, var(--bg) 30%); display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 720px) {
+  .imp-row { grid-template-columns: 28px 1fr; }
+  .imp-row > :nth-child(n+3) { grid-column: 2; }
+  .imp-head { display: none; }
+}
 .ev-card { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
 .ev-card:first-child { border-top: 0; }
 .ev-card:hover { background: var(--surface-2); }
@@ -171,6 +198,7 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
       <nav class="tabs">
         <a href="#today" data-tab="today">Today</a>
         <a href="#events" data-tab="events">Events</a>
+        <a href="#import" data-tab="import">Import</a>
       </nav>
       <button class="btn primary" id="new-btn">+ New event</button>
       <button class="icon-btn" id="refresh-btn" title="Refresh" aria-label="Refresh">⟳</button>
@@ -189,7 +217,7 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
       <label>Time<input name="time" type="time"></label>
     </div>
     <label>Template<select name="type"></select></label>
-    <p class="hint">Events on your Events calendar are added automatically. Use this for anything that isn't.</p>
+    <p class="hint">Events from your calendar PDF come in through Import. Use this for anything that isn't on it.</p>
     <div class="foot"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Create</button></div>
   </form>
 </dialog>
@@ -219,6 +247,7 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
   const rel = s => { const n = until(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n > 0 ? `in ${n} days` : `${-n} days ago`; };
   const tLabel = ev => { const n = until(ev.date); return n > 0 ? `T-${n}` : n === 0 ? 'Event day' : `T+${-n}`; };
   const tpl = k => S.templates.find(t => t.key === k) || { label: k };
+  const range = (a, b, o) => b && b !== a ? `${fmt(a, o)} – ${fmt(b, o)}` : fmt(a, o);
 
   // ---------- api ----------
   async function api(action, params = {}) {
@@ -319,7 +348,7 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
       return `<a class="ev-card t-${ev.type} ${ev.archived ? 'archived' : ''}" href="#event/${ev.id}">
         <div class="datebox"><b>${parse(ev.date).getUTCDate()}</b><span>${fmt(ev.date, { weekday: 'short' })}</span></div>
         <div><div class="ev-name">${esc(ev.name)}</div>
-          <div class="meta"><span class="badge t-${ev.type}">${esc(tpl(ev.type).label)}</span>${ev.time ? `<span>${ev.time}</span>` : ''}${ev.source === 'calendar' ? '<span>📅 calendar</span>' : ''}${ev.missing ? '<span class="pill amber">not on calendar</span>' : ''}</div>
+          <div class="meta"><span class="badge t-${ev.type}">${esc(tpl(ev.type).label)}</span>${ev.endDate ? `<span>until ${fmt(ev.endDate)}</span>` : ''}${ev.time ? `<span>${ev.time}</span>` : ''}${ev.source === 'pdf' ? '<span>📄 from PDF</span>' : ''}</div>
           <div class="progress"><div class="bar"><i style="width:${pct}%"></i></div><span class="meta" style="margin:0">${done}/${ev.tasks.length}</span></div></div>
         <div class="ev-right"><span>${tLabel(ev)} · ${rel(ev.date)}</span>
           ${over ? `<span class="pill red">${over} overdue</span>` : ''}${blk ? `<span class="pill amber">${blk} blocked</span>` : ''}
@@ -349,9 +378,10 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
         <div>
           <h1>${esc(ev.name)}</h1>
           <div class="meta" style="font-size:14px"><span class="badge t-${ev.type}">${esc(tpl(ev.type).label)}</span>
-            <span>${fmt(ev.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${ev.time ? ' · ' + ev.time : ''}</span>
+            <span>${range(ev.date, ev.endDate, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}${ev.time ? ' · ' + ev.time : ''}</span>
             <span>${tLabel(ev)} (${rel(ev.date)})</span><span>${done}/${ev.tasks.length} done</span>
-            ${ev.source === 'calendar' ? '<span>📅 from calendar</span>' : ''}${ev.archived ? '<span class="pill grey">Archived</span>' : ''}</div>
+            ${ev.source === 'pdf' ? '<span>📄 from PDF</span>' : ''}${ev.archived ? '<span class="pill grey">Archived</span>' : ''}</div>
+          ${ev.note ? `<p class="sub" style="margin-top:6px;font-size:13px">${esc(ev.note)}</p>` : ''}
         </div>
         <div class="actions">
           <button class="btn" data-evact="add">+ Task</button>
@@ -360,8 +390,6 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
           ${ev.archived ? '<button class="btn" data-evact="unarchive">Restore</button>' : '<button class="btn danger" data-evact="archive">Archive</button>'}
         </div>
       </div>
-      ${ev.missing ? '<p class="pill amber" style="display:inline-block;margin-top:12px">This event is no longer on your calendar. Archive it if it was cancelled.</p>' : ''}
-      ${ev.source === 'calendar' ? '<p class="sub" style="margin-top:8px;font-size:13px">Date changes made on the calendar sync here every hour. If you reschedule here, change the calendar too.</p>' : ''}
       ${phases.map(ph => {
         const items = ev.tasks.map((t, i) => ({ ev, t, i })).filter(x => x.t.phase === ph);
         const d = items.filter(x => x.t.status === 'done').length;
@@ -376,10 +404,11 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
     const [tab, id] = (location.hash.slice(1) || 'today').split('/');
     document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (tab === 'event' ? 'events' : tab)));
     const y = window.scrollY, sameView = render.last === location.hash;
-    $('#view').innerHTML = tab === 'events' ? viewEvents() : tab === 'event' ? viewEvent(id) : viewToday();
+    $('#view').innerHTML = tab === 'events' ? viewEvents() : tab === 'event' ? viewEvent(id) : tab === 'import' ? viewImport() : viewToday();
     if (sameView) window.scrollTo(0, y); else window.scrollTo(0, 0);
     render.last = location.hash;
     bindFilters();
+    if (tab === 'import') bindImport();
   }
   window.addEventListener('hashchange', render);
   function bindFilters() {
@@ -442,6 +471,190 @@ dialog .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin: -
       f => api('reschedule', { id: ev.id, date: f.get('date'), time: f.get('time') }));
     if (act === 'add') return openEdit('Add task', `<label>Task<input name="text" required></label><label>Due date<input name="due" type="date" value="${ev.date}"></label>`,
       f => api('add-task', { id: ev.id, text: f.get('text'), due: f.get('due') }));
+  }
+
+  // ---------- import ----------
+  const CATEGORY = {
+    bb_conference: ['Conference', 'standard'], masters: ['Masters Event', 'standard'], wealth_building_summit: ['Wealth Building Summit', 'standard'],
+    adventure_club: ['Adventure Club', 'standard'], intl_conference: ['International Conference', 'international'], igrow: ['iGROW', 'international'],
+    work_week: ['Work Week @ WrkPod', 'international'], deep_dive: ['Deep Dive', 'monthly'], ai_monthly: ['AI Monthly', 'monthly'],
+    online_round_table: ['Online Round Table', 'monthly'], workshop_wednesday: ['Workshop Wednesday', 'weekly'], dale_direct: ['Dale Direct', 'weekly'],
+    marketing_monday: ['Marketing Monday', 'weekly'], ai_friday: ['AI Friday', 'weekly'], other: ['Other', 'standard'],
+  };
+  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  let imp = null;            // { source, rows, removed, holidays, warnings }
+  let impBusy = null;        // { started } while reading a PDF
+
+  function buildImport(data, source) {
+    const active = S.events.filter(e => !e.archived);
+    const byKey = new Map(active.map(e => [`${norm(e.name)}|${e.date}`, e]));
+    const used = new Set();
+    const rows = (data.events || []).map(e => {
+      const start = e.start || e.date, end = e.end || e.endDate || start;
+      const cat = CATEGORY[e.category] ? e.category : 'other';
+      const row = { name: e.name || CATEGORY[cat][0], category: cat, start, end, note: e.note || '', type: CATEGORY[cat][1], status: 'new', include: true };
+      const hit = byKey.get(`${norm(row.name)}|${start}`);
+      if (hit) { used.add(hit.id); Object.assign(row, { status: 'exists', include: false, existingId: hit.id }); }
+      return row;
+    }).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+    // same name, not matched, within 14 days -> treat as moved
+    rows.filter(r => r.status === 'new').forEach(r => {
+      const cand = active.filter(e => e.source === 'pdf' && !used.has(e.id) && norm(e.name) === norm(r.name) && Math.abs(days(e.date, r.start)) <= 14)
+        .sort((a, b) => Math.abs(days(a.date, r.start)) - Math.abs(days(b.date, r.start)))[0];
+      if (cand) { used.add(cand.id); Object.assign(r, { status: 'moved', moveId: cand.id, from: cand.date }); }
+    });
+    let skip = [];
+    try { skip = JSON.parse(localStorage.getItem('ep-skip-cats') || '[]'); } catch {}
+    rows.forEach(r => {
+      if (r.status === 'new' && until(r.start) < 0) { r.include = false; r.past = true; }
+      else if (r.status === 'new' && skip.includes(r.category)) { r.include = false; r.skipped = true; }
+    });
+    const starts = rows.map(r => r.start).sort();
+    const removed = starts.length ? active.filter(e => e.source === 'pdf' && !used.has(e.id) && e.date >= starts[0] && e.date <= starts[starts.length - 1] && until(e.date) >= 0)
+      .map(ev => ({ ev, archive: false })) : [];
+    imp = { source: source || data.calendar_name || data.source || 'Imported calendar', updated: data.updated || '', rows, removed,
+      holidays: data.holidays || [], warnings: data.warnings || [] };
+  }
+
+  function viewImport() {
+    if (impBusy) {
+      const secs = Math.round((Date.now() - impBusy.started) / 1000);
+      return `<h1>Import</h1><div class="drop"><div class="spinner"></div><b>Reading your calendar…</b>
+        <span class="sub">Claude is reading every day cell and colour. This usually takes 1–3 minutes. (${secs}s)</span></div>`;
+    }
+    if (!imp) {
+      const li = S.lastImport;
+      return `<h1>Import</h1><p class="sub">Load your members calendar PDF. You'll see every event before anything is added.</p>
+        <div class="drop" id="drop">
+          <b>Drop the calendar PDF here</b>
+          <span class="sub">or</span>
+          <div class="row-btns">
+            <button class="btn primary" id="pick-pdf">Choose PDF</button>
+            <button class="btn" id="pick-json">Load JSON file</button>
+          </div>
+          <span class="sub" style="font-size:13px">Reading a PDF uses Claude (a few cents per calendar). JSON files load instantly.</span>
+          <input type="file" id="file-pdf" accept="application/pdf" hidden><input type="file" id="file-json" accept="application/json,.json" hidden>
+        </div>
+        <div class="card"><p><b>Last import:</b> ${li ? `${esc(li.source || 'calendar')} on ${fmt(li.at)} · ${li.created} added, ${li.moved} moved, ${li.archived} archived` : 'none yet'}</p>
+          <p class="sub">${S.holidays && S.holidays.length ? `${S.holidays.length} holidays known. Deadlines that land on one move to the working day before.` : 'No holidays loaded yet.'}</p></div>`;
+    }
+    const counts = { new: 0, moved: 0, exists: 0 };
+    imp.rows.forEach(r => counts[r.status]++);
+    const sel = imp.rows.filter(r => r.include).length;
+    const cats = {};
+    imp.rows.filter(r => r.status !== 'exists').forEach(r => { (cats[r.category] = cats[r.category] || { n: 0, on: 0 }).n++; if (r.include) cats[r.category].on++; });
+    const tOpts = k => S.templates.map(t => `<option value="${t.key}" ${t.key === k ? 'selected' : ''}>${esc(t.label)}</option>`).join('');
+    const months = {};
+    imp.rows.forEach((r, i) => { const k = r.start.slice(0, 7); (months[k] = months[k] || []).push([r, i]); });
+    const statusPill = r => r.status === 'exists' ? '<span class="pill grey">Already added</span>'
+      : r.status === 'moved' ? `<span class="pill amber" title="Was ${fmt(r.from)}">Moved from ${fmt(r.from)}</span>`
+      : r.past ? '<span class="pill grey">In the past</span>' : r.skipped && !r.include ? '<span class="pill grey">Type skipped before</span>' : '<span class="pill green">New</span>';
+    return `<h1>Review import</h1>
+      <p class="sub">${esc(imp.source)}${imp.updated ? ` · updated ${esc(imp.updated)}` : ''} · ${imp.rows.length} events found</p>
+      <div class="chips">
+        <span class="pill green">${counts.new} new</span>${counts.moved ? `<span class="pill amber">${counts.moved} moved</span>` : ''}
+        ${counts.exists ? `<span class="pill grey">${counts.exists} already added</span>` : ''}${imp.removed.length ? `<span class="pill red">${imp.removed.length} not in this PDF</span>` : ''}
+        ${imp.holidays.length ? `<span class="pill grey">${imp.holidays.length} holidays</span>` : ''}
+      </div>
+      ${imp.warnings.length ? `<div class="card"><b>Check these</b>${imp.warnings.map(w => `<p class="sub">⚠️ ${esc(w)}</p>`).join('')}</div>` : ''}
+      <h2>Which event types do you prepare?</h2>
+      <div class="chips">${Object.entries(cats).map(([c, v]) => `<label class="chip"><input type="checkbox" data-cat="${c}" ${v.on ? 'checked' : ''}> ${esc(CATEGORY[c][0])} <span class="sub">${v.n}</span></label>`).join('')}</div>
+      ${Object.entries(months).map(([k, list]) => `<h2>${fmt(k + '-01', { month: 'long', year: 'numeric' })} <span class="count">${list.length}</span></h2>
+        <div class="list"><div class="imp-row imp-head"><span></span><span>Event</span><span>When</span><span>Template</span><span>Status</span></div>
+        ${list.map(([r, i]) => `<div class="imp-row ${r.include ? '' : 'off'}" data-row="${i}">
+          <input type="checkbox" data-f="include" ${r.include ? 'checked' : ''} ${r.status === 'exists' ? 'disabled' : ''} aria-label="Include">
+          <div><input type="text" data-f="name" value="${esc(r.name)}" ${r.status !== 'new' ? 'disabled' : ''}>${r.note ? `<span class="note sub">${esc(r.note)}</span>` : ''}</div>
+          <span class="when">${range(r.start, r.end)}</span>
+          <select data-f="type" ${r.status !== 'new' ? 'disabled' : ''}>${tOpts(r.type)}</select>
+          <span>${statusPill(r)}</span></div>`).join('')}</div>`).join('')}
+      ${imp.removed.length ? `<h2>In the app but not in this PDF <span class="count">${imp.removed.length}</span></h2>
+        <p class="sub" style="margin:-4px 0 10px;font-size:13px">These may have been cancelled. Tick any you want to archive.</p>
+        <div class="list">${imp.removed.map((x, j) => `<div class="imp-row"><input type="checkbox" data-rm="${j}" ${x.archive ? 'checked' : ''} aria-label="Archive">
+          <div><a href="#event/${x.ev.id}">${esc(x.ev.name)}</a></div><span class="when">${range(x.ev.date, x.ev.endDate)}</span><span class="badge t-${x.ev.type}">${esc(tpl(x.ev.type).label)}</span><span></span></div>`).join('')}</div>` : ''}
+      <div class="sticky-foot">
+        <button class="btn ghost" id="imp-cancel">Cancel</button>
+        <button class="btn primary" id="imp-go" ${sel || imp.removed.some(x => x.archive) ? '' : 'disabled'}>Import ${sel} event${sel === 1 ? '' : 's'}</button>
+      </div>`;
+  }
+
+  function bindImport() {
+    const drop = $('#drop');
+    if (drop) {
+      $('#pick-pdf').onclick = () => $('#file-pdf').click();
+      $('#pick-json').onclick = () => $('#file-json').click();
+      $('#file-pdf').onchange = e => e.target.files[0] && readPdf(e.target.files[0]);
+      $('#file-json').onchange = e => e.target.files[0] && readJson(e.target.files[0]);
+      drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+      drop.ondragleave = () => drop.classList.remove('over');
+      drop.ondrop = e => {
+        e.preventDefault(); drop.classList.remove('over');
+        const f = e.dataTransfer.files[0]; if (!f) return;
+        if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) readPdf(f); else readJson(f);
+      };
+    }
+    if (!imp) return;
+    $('#view').querySelectorAll('[data-row]').forEach(el => {
+      const r = imp.rows[Number(el.dataset.row)];
+      el.querySelectorAll('[data-f]').forEach(inp => {
+        inp.onchange = () => {
+          if (inp.dataset.f === 'include') r.include = inp.checked; else r[inp.dataset.f] = inp.value;
+          if (inp.dataset.f === 'include') render();
+        };
+      });
+    });
+    $('#view').querySelectorAll('[data-cat]').forEach(cb => cb.onchange = () => {
+      imp.rows.filter(r => r.category === cb.dataset.cat && r.status !== 'exists' && !(r.past && cb.checked)).forEach(r => r.include = cb.checked);
+      render();
+    });
+    $('#view').querySelectorAll('[data-rm]').forEach(cb => cb.onchange = () => { imp.removed[Number(cb.dataset.rm)].archive = cb.checked; render(); });
+    $('#imp-cancel').onclick = () => { imp = null; render(); };
+    $('#imp-go').onclick = doImport;
+  }
+
+  async function readPdf(file) {
+    if (file.size > 3_000_000) return toast('That PDF is over 3 MB. Try exporting a smaller one.');
+    const b64 = await new Promise((ok, fail) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = fail; fr.readAsDataURL(file); });
+    impBusy = { started: Date.now() }; render();
+    const tick = setInterval(() => { if (location.hash === '#import') render(); }, 1000);
+    try {
+      const r = await fetch('/api/extract-pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pdf: b64 }) });
+      if (r.status === 401) { showLogin(); return; }
+      const d = await r.json().catch(() => ({ ok: false, error: 'Bad response from server' }));
+      if (!d.ok) { toast(d.error || 'Could not read the PDF'); return; }
+      buildImport(d, `${file.name}`);
+    } catch { toast('Network error while reading the PDF'); }
+    finally { clearInterval(tick); impBusy = null; render(); }
+  }
+  async function readJson(file) {
+    try {
+      const d = JSON.parse(await file.text());
+      if (!Array.isArray(d.events)) throw new Error();
+      buildImport(d, d.source || file.name); render();
+    } catch { toast('That file is not a calendar JSON (it needs an "events" list)'); }
+  }
+  async function doImport() {
+    const inc = imp.rows.filter(r => r.include);
+    const payload = {
+      source: imp.source,
+      events: inc.filter(r => r.status === 'new').map(r => ({ name: r.name.trim(), date: r.start, endDate: r.end !== r.start ? r.end : null, type: r.type, note: r.note || null })),
+      moves: inc.filter(r => r.status === 'moved').map(r => ({ id: r.moveId, date: r.start, endDate: r.end !== r.start ? r.end : null })),
+      archive: imp.removed.filter(x => x.archive).map(x => x.ev.id),
+      holidays: imp.holidays,
+    };
+    // remember event types left out entirely, so the next import starts with them unticked
+    const offered = {}; imp.rows.filter(r => r.status === 'new' && !r.past).forEach(r => { offered[r.category] = offered[r.category] || r.include; });
+    try {
+      const prev = new Set(JSON.parse(localStorage.getItem('ep-skip-cats') || '[]'));
+      Object.entries(offered).forEach(([c, on]) => on ? prev.delete(c) : prev.add(c));
+      localStorage.setItem('ep-skip-cats', JSON.stringify([...prev]));
+    } catch {}
+    const res = await api('import', payload);
+    if (res && res.ok) {
+      const x = res.result || {};
+      imp = null;
+      toast(`Added ${x.created || 0}, moved ${x.moved || 0}, archived ${x.archived || 0}`);
+      location.hash = '#events';
+    }
   }
 
   // ---------- new event ----------

@@ -1,6 +1,10 @@
 {
   "name": "business-blueprint-event-prep",
   "private": true,
-  "description": "Personal event-prep tracker. Static frontend + Vercel functions that proxy to the n8n backend.",
-  "engines": { "node": ">=18" }
+  "type": "module",
+  "description": "Personal event-prep tracker. Static frontend + Vercel functions that proxy to the n8n backend and read calendar PDFs with Claude.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
 }

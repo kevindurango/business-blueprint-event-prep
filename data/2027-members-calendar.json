@@ -1,0 +1,491 @@
+{
+ "source": "BB Members Calendar 2027 v1 (updated 5 Nov 2026)",
+ "year": 2027,
+ "events": [
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-01-13",
+   "end": "2027-01-13"
+  },
+  {
+   "name": "Work Week @ WrkPod",
+   "category": "work_week",
+   "start": "2027-01-18",
+   "end": "2027-01-22"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-01-20",
+   "end": "2027-01-20"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-01-20",
+   "end": "2027-01-20"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-01-27",
+   "end": "2027-01-27"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-01-27",
+   "end": "2027-01-27"
+  },
+  {
+   "name": "Business Blueprint Conference (In-Person)",
+   "category": "bb_conference",
+   "start": "2027-02-01",
+   "end": "2027-02-04",
+   "note": "Masterclass day, 2 conference days, Round Table day"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-02-10",
+   "end": "2027-02-10"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-02-10",
+   "end": "2027-02-10"
+  },
+  {
+   "name": "Online Round Table",
+   "category": "online_round_table",
+   "start": "2027-02-12",
+   "end": "2027-02-12"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-02-17",
+   "end": "2027-02-17"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-02-24",
+   "end": "2027-02-24"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-02-24",
+   "end": "2027-02-24"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-03-03",
+   "end": "2027-03-03"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-03-10",
+   "end": "2027-03-10"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-03-10",
+   "end": "2027-03-10"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-03-17",
+   "end": "2027-03-17"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-03-24",
+   "end": "2027-03-24"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-03-31",
+   "end": "2027-03-31"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-03-31",
+   "end": "2027-03-31"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-04-07",
+   "end": "2027-04-07"
+  },
+  {
+   "name": "BALESIN Fast Track",
+   "category": "intl_conference",
+   "start": "2027-04-11",
+   "end": "2027-04-18"
+  },
+  {
+   "name": "BALESIN Elite",
+   "category": "intl_conference",
+   "start": "2027-04-19",
+   "end": "2027-04-25"
+  },
+  {
+   "name": "Work Week @ WrkPod",
+   "category": "work_week",
+   "start": "2027-04-26",
+   "end": "2027-04-30"
+  },
+  {
+   "name": "iGROW in the Philippines",
+   "category": "igrow",
+   "start": "2027-04-27",
+   "end": "2027-04-28"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-05-05",
+   "end": "2027-05-05"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-05-05",
+   "end": "2027-05-05"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-05-12",
+   "end": "2027-05-12"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-05-19",
+   "end": "2027-05-19"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-05-26",
+   "end": "2027-05-26"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-06-02",
+   "end": "2027-06-02"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-06-09",
+   "end": "2027-06-09"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-06-09",
+   "end": "2027-06-09"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-06-16",
+   "end": "2027-06-16"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-06-23",
+   "end": "2027-06-23"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-06-30",
+   "end": "2027-06-30"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-06-30",
+   "end": "2027-06-30"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-07-07",
+   "end": "2027-07-07"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-07-07",
+   "end": "2027-07-07"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-07-14",
+   "end": "2027-07-14"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-07-21",
+   "end": "2027-07-21"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-07-21",
+   "end": "2027-07-21"
+  },
+  {
+   "name": "Business Blueprint Conference (In-Person)",
+   "category": "bb_conference",
+   "start": "2027-07-26",
+   "end": "2027-07-29",
+   "note": "Masterclass day, 2 conference days, Round Table day"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-08-04",
+   "end": "2027-08-04"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-08-04",
+   "end": "2027-08-04"
+  },
+  {
+   "name": "Online Round Table",
+   "category": "online_round_table",
+   "start": "2027-08-06",
+   "end": "2027-08-06"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-08-11",
+   "end": "2027-08-11"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-08-18",
+   "end": "2027-08-18"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-08-25",
+   "end": "2027-08-25"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-08-25",
+   "end": "2027-08-25"
+  },
+  {
+   "name": "Wealth Building Summit",
+   "category": "wealth_building_summit",
+   "start": "2027-09-01",
+   "end": "2027-09-02"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-09-08",
+   "end": "2027-09-08"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-09-08",
+   "end": "2027-09-08"
+  },
+  {
+   "name": "Work Week @ WrkPod",
+   "category": "work_week",
+   "start": "2027-09-13",
+   "end": "2027-09-17"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-09-15",
+   "end": "2027-09-15"
+  },
+  {
+   "name": "BB Adventure Club",
+   "category": "adventure_club",
+   "start": "2027-09-18",
+   "end": "2027-10-06",
+   "note": "Dates read from the bracket line on the PDF; check them"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-09-22",
+   "end": "2027-09-22"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-09-29",
+   "end": "2027-09-29"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-10-06",
+   "end": "2027-10-06"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-10-06",
+   "end": "2027-10-06"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-10-13",
+   "end": "2027-10-13"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-10-20",
+   "end": "2027-10-20"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-10-27",
+   "end": "2027-10-27"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-10-27",
+   "end": "2027-10-27"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-11-03",
+   "end": "2027-11-03"
+  },
+  {
+   "name": "Business Blueprint Conference (In-Person)",
+   "category": "bb_conference",
+   "start": "2027-11-08",
+   "end": "2027-11-11",
+   "note": "Masterclass day, 2 conference days, Round Table day"
+  },
+  {
+   "name": "Masters Event",
+   "category": "masters",
+   "start": "2027-11-12",
+   "end": "2027-11-12"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-11-17",
+   "end": "2027-11-17"
+  },
+  {
+   "name": "Online Round Table",
+   "category": "online_round_table",
+   "start": "2027-11-19",
+   "end": "2027-11-19"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-11-24",
+   "end": "2027-11-24"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-11-24",
+   "end": "2027-11-24"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-12-02",
+   "end": "2027-12-02",
+   "note": "Shown on a Thursday in the PDF"
+  },
+  {
+   "name": "Dale Direct",
+   "category": "dale_direct",
+   "start": "2027-12-08",
+   "end": "2027-12-08"
+  },
+  {
+   "name": "Workshop Wednesday",
+   "category": "workshop_wednesday",
+   "start": "2027-12-08",
+   "end": "2027-12-08"
+  },
+  {
+   "name": "Deep Dive",
+   "category": "deep_dive",
+   "start": "2027-12-15",
+   "end": "2027-12-15"
+  }
+ ],
+ "holidays": [
+  {
+   "name": "Easter weekend",
+   "date": "2027-03-26"
+  },
+  {
+   "name": "Easter weekend",
+   "date": "2027-03-27"
+  },
+  {
+   "name": "Easter weekend",
+   "date": "2027-03-28"
+  },
+  {
+   "name": "Easter weekend",
+   "date": "2027-03-29"
+  },
+  {
+   "name": "Public holiday",
+   "date": "2027-06-07"
+  },
+  {
+   "name": "Christmas Day",
+   "date": "2027-12-25"
+  },
+  {
+   "name": "Boxing Day",
+   "date": "2027-12-26"
+  }
+ ]
+}

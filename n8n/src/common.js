@@ -2,14 +2,13 @@
 const CONFIG = {
   APP_URL: 'https://REPLACE-WITH-YOUR-APP.vercel.app', // linked from Flock reminders
   DEFAULT_OWNER: 'Me',
-  DEFAULT_TEMPLATE: 'standard',       // calendar events that match no keyword below
-  SKIP_WEEKENDS: true,                // prep deadlines on Sat/Sun move to the Friday before
+  DEFAULT_TEMPLATE: 'standard',       // events whose name matches no keyword below
+  SKIP_WEEKENDS: true,                // prep deadlines on Sat/Sun or a holiday move to the working day before
   DAILY_OVERDUE_NUDGE: true,          // daily digest also lists overdue/blocked tasks between checkpoints
   AUTO_ARCHIVE_AFTER_DAYS: 3,
-  CALENDAR_LOOKAHEAD_DAYS: 100,       // must cover the longest template (T-90); matches "Get calendar events"
 };
 
-// Calendar event title -> template (first match wins). 'none' = no checklist.
+// Event name -> template when none is chosen (first match wins). 'none' = no checklist.
 const TEMPLATE_MATCH = [
   ['none',          /public holiday|easter|xmas|christmas/i],
   ['ateam',         /a[\s-]?team/i],
@@ -102,6 +101,7 @@ const ATEAM_CHANGE_NOTE = '❗ A-Team date/time changed: verify the event record
 const store = $getWorkflowStaticData('global');
 store.events = store.events || {};
 store.nextId = store.nextId || 1;
+store.holidays = store.holidays || []; // [{ date, name }] from imported calendars
 const today = $today.toISODate();
 const D = s => DateTime.fromISO(s);
 const fmt = s => D(s).toFormat('ccc d LLL');
@@ -117,18 +117,21 @@ const pickTemplate = name => { for (const [k, re] of TEMPLATE_MATCH) if (re.test
 
 function prepDue(ev, t) {
   let x = D(ev.date).minus({ days: t });
-  if (t > 0 && CONFIG.SKIP_WEEKENDS) while (x.weekday > 5) x = x.minus({ days: 1 });
+  const hol = new Set(store.holidays.map(h => h.date));
+  if (t > 0 && CONFIG.SKIP_WEEKENDS) while (x.weekday > 5 || hol.has(x.toISODate())) x = x.minus({ days: 1 });
   const s = x.toISODate();
   return s < today ? today : s;
 }
 function recomputeDue(ev) { ev.tasks.forEach(t => { if (isOpen(t) && t.t !== null) t.due = prepDue(ev, t.t); }); }
 
-function createEvent({ name, date, time = null, type = 'standard', source = 'manual', calId = null, createdBy = 'calendar' }) {
+const eventKey = (name, date) => `${String(name).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${date}`;
+function createEvent({ name, date, endDate = null, time = null, type = 'standard', source = 'manual', createdBy = 'import', note = null }) {
   const id = store.nextId++;
   const tasks = [];
   TEMPLATES[type].phases.forEach(p => p.tasks.forEach(task =>
     tasks.push({ phase: p.t === 0 ? 'Event Day' : `${tLabel(p.t)} ${p.name}`, t: p.t, task, status: 'todo', owner: null, note: null, due: null })));
-  const ev = { id, name, date, time, type, source, calId, owner: CONFIG.DEFAULT_OWNER, createdBy, createdAt: today, archived: false, tasks };
+  const ev = { id, name, date, endDate: endDate && endDate > date ? endDate : null, time, type, source, key: eventKey(name, date), note,
+    owner: CONFIG.DEFAULT_OWNER, createdBy, createdAt: today, archived: false, tasks };
   recomputeDue(ev);
   store.events[id] = ev;
   return ev;
@@ -136,7 +139,7 @@ function createEvent({ name, date, time = null, type = 'standard', source = 'man
 function eventHeader(ev) {
   const n = daysUntil(ev.date);
   const when = n > 0 ? `T-${n}` : n === 0 ? 'TODAY' : `T+${-n}`;
-  return `📅 #${ev.id} ${ev.name} [${TEMPLATES[ev.type].label}] · ${fmt(ev.date)}${ev.time ? ' ' + ev.time : ''} (${when})`;
+  return `📅 #${ev.id} ${ev.name} [${TEMPLATES[ev.type].label}] · ${fmt(ev.date)}${ev.endDate ? '–' + fmt(ev.endDate) : ''}${ev.time ? ' ' + ev.time : ''} (${when})`;
 }
 function taskLine(ev, t, i) {
   let extra = '';
@@ -176,7 +179,7 @@ function applyAction(a, user = 'web') {
     case 'create': {
       if (!String(a.name || '').trim() || !isDate(a.date)) throw new Error('Name and a valid date are required');
       const type = TEMPLATES[a.type] ? a.type : pickTemplate(a.name);
-      return createEvent({ name: a.name.trim(), date: a.date, time: isTime(a.time) ? a.time : null, type: type === 'none' ? 'standard' : type, createdBy: user }).id;
+      return createEvent({ name: a.name.trim(), date: a.date, endDate: isDate(a.endDate) ? a.endDate : null, time: isTime(a.time) ? a.time : null, type: type === 'none' ? 'standard' : type, createdBy: user }).id;
     }
     case 'status': {
       need(); if (!STATUS[a.status]) throw new Error('Unknown status');
@@ -195,7 +198,40 @@ function applyAction(a, user = 'web') {
       ev.tasks.push({ phase: 'Extra', t: null, task: a.text, status: 'todo', owner: null, note: null, due: isDate(a.due) ? a.due : ev.date }); return;
     case 'remove-task': need(); idxs().sort((x, y) => y - x).forEach(i => ev.tasks.splice(i, 1)); return;
     case 'reschedule': need(); if (!isDate(a.date)) throw new Error('Bad date');
-      ev.date = a.date; if (a.time !== undefined) ev.time = isTime(a.time) ? a.time : null; recomputeDue(ev); return;
+      if (a.endDate !== undefined) ev.endDate = isDate(a.endDate) && a.endDate > a.date ? a.endDate : null;
+      else if (ev.endDate) ev.endDate = addDays(ev.endDate, Math.round(D(a.date).diff(D(ev.date), 'days').days));
+      ev.date = a.date; ev.key = eventKey(ev.name, ev.date);
+      if (a.time !== undefined) ev.time = isTime(a.time) ? a.time : null; recomputeDue(ev); return;
+    case 'import': {
+      // { events: [{ name, date, endDate?, type, note? }], moves: [{ id, date, endDate? }], archive: [id], holidays: [{ date, name }], source }
+      const events = Array.isArray(a.events) ? a.events : [], moves = Array.isArray(a.moves) ? a.moves : [];
+      if (events.length + moves.length > 400) throw new Error('Too many events in one import (max 400)');
+      const hol = new Map(store.holidays.map(h => [h.date, h]));
+      (a.holidays || []).forEach(h => { if (isDate(h.date)) hol.set(h.date, { date: h.date, name: String(h.name || 'Holiday').slice(0, 80) }); });
+      store.holidays = [...hol.values()].sort((x, y) => x.date.localeCompare(y.date));
+      const existing = new Set(Object.values(store.events).filter(e => !e.archived).map(e => e.key || eventKey(e.name, e.date)));
+      let created = 0, skipped = 0;
+      for (const e of events) {
+        const name = String(e.name || '').trim().slice(0, 200);
+        if (!name || !isDate(e.date)) { skipped++; continue; }
+        if (existing.has(eventKey(name, e.date))) { skipped++; continue; }
+        const type = TEMPLATES[e.type] ? e.type : pickTemplate(name);
+        if (type === 'none') { skipped++; continue; }
+        createEvent({ name, date: e.date, endDate: isDate(e.endDate) ? e.endDate : null, type, source: 'pdf', createdBy: a.source || 'import', note: e.note ? String(e.note).slice(0, 300) : null });
+        existing.add(eventKey(name, e.date)); created++;
+      }
+      let moved = 0;
+      for (const m of moves) {
+        const mev = store.events[String(m.id)];
+        if (!mev || !isDate(m.date)) continue;
+        mev.date = m.date; mev.endDate = isDate(m.endDate) && m.endDate > m.date ? m.endDate : null; mev.key = eventKey(mev.name, mev.date); moved++;
+      }
+      let archived = 0;
+      (a.archive || []).forEach(id => { const x = store.events[String(id)]; if (x && !x.archived) { x.archived = true; archived++; } });
+      Object.values(store.events).forEach(x => { if (!x.archived) recomputeDue(x); }); // holidays may have changed
+      store.lastImport = { at: today, source: a.source || null, created, moved, archived };
+      return { created, skipped, moved, archived };
+    }
     case 'rename': need(); if (a.name) ev.name = a.name; return;
     case 'archive': need(); ev.archived = true; return;
     case 'unarchive': need(); ev.archived = false; return;
@@ -207,6 +243,6 @@ function stateView() {
     .filter(e => !e.archived || daysUntil(e.date) > -60)
     .sort((a, b) => a.date.localeCompare(b.date));
   const templates = Object.entries(TEMPLATES).map(([key, v]) => ({ key, label: v.label, days: Math.max(...v.phases.map(p => p.t)) }));
-  return { today, events, templates, statuses: STATUS };
+  return { today, events, templates, statuses: STATUS, holidays: store.holidays, lastImport: store.lastImport || null };
 }
 // =================================================================================
