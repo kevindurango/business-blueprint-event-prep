@@ -50,7 +50,6 @@ Tasks and timings are in `n8n/src/common.js`. The event-type → template mappin
 1. Import this repo in Vercel with **Root Directory = `web`** and Framework = Other. There is no build step.
 2. Add these environment variables (see `web/.env.example`):
    - `APP_PASSWORD`: your sign-in password
-   - `SESSION_SECRET`: a long random string
    - `N8N_API_URL`: the production URL of the **Web app API** webhook
    - `N8N_API_KEY`: the same value as the n8n Header Auth credential
    - `ANTHROPIC_API_KEY`: from console.anthropic.com; only needed for reading PDFs

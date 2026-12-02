@@ -4,10 +4,14 @@ const COOKIE = 'ep_session';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 const sha = v => crypto.createHash('sha256').update(String(v)).digest();
-const sign = v => crypto.createHmac('sha256', process.env.SESSION_SECRET).update(v).digest('base64url');
+// Cookie-signing key: SESSION_SECRET if set, otherwise derived from the password and n8n key
+// (changing either one signs you out everywhere, which is what you want).
+const secret = () => process.env.SESSION_SECRET ||
+  crypto.createHash('sha256').update(`ep-session|${process.env.APP_PASSWORD}|${process.env.N8N_API_KEY}`).digest('hex');
+const sign = v => crypto.createHmac('sha256', secret()).update(v).digest('base64url');
 
 export function configured() {
-  return Boolean(process.env.APP_PASSWORD && process.env.SESSION_SECRET && process.env.N8N_API_URL && process.env.N8N_API_KEY);
+  return Boolean(process.env.APP_PASSWORD && process.env.N8N_API_URL && process.env.N8N_API_KEY);
 }
 export function passwordMatches(input) {
   return crypto.timingSafeEqual(sha(input || ''), sha(process.env.APP_PASSWORD));
@@ -20,7 +24,7 @@ export function clearCookie() {
   return `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
 }
 export function isAuthed(req) {
-  if (!process.env.SESSION_SECRET) return false;
+  if (!configured()) return false;
   const m = (req.headers.cookie || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
   if (!m) return false;
   const [exp, sig] = m[1].split('.');
